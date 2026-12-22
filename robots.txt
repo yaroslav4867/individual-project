@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yaroslav4867.github.io/individual-project/sitemap.xml
