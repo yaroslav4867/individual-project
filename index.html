@@ -23,6 +23,23 @@
 .salary-grid span{display:block;color:var(--muted);font-size:11px;line-height:1.45;margin-bottom:7px}
 .salary-grid strong{font-size:clamp(13px,1.2vw,17px);color:var(--text);font-weight:800;white-space:nowrap}
 @media(max-width:620px){.salary-grid{grid-template-columns:1fr}}
+
+/* Точечные ограничения для сеток и интерактивных элементов на узких экранах. */
+.hero,.quiz-shell,.section-head,.results-grid,.chart-row,.quiz-panel,.result-card,.info-panel{min-width:0}
+.scene-grid{inset-inline:5%}
+.btn:focus-visible,.answer:focus-visible,.theme-switch:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+@media(max-width:1100px){.hero{grid-template-columns:minmax(0,1fr)}.hero>div:first-child{min-width:0}.scene-wrap{width:100%;min-width:0;margin:0;transform:none;overflow:clip}}
+@media(max-width:620px){
+ .shell{width:calc(100% - 30px)}
+ .hero h1{font-size:clamp(34px,10.5vw,43px);max-width:100%}
+ .hero-meta{gap:12px;flex-wrap:wrap}
+ .hero-meta b{font-size:clamp(14px,4vw,18px)}
+ .scene-wrap{height:300px;margin:-5px 0 0;overflow:clip}
+ .scene-grid{transform:scale(.72) rotateX(63deg) rotateZ(-20deg) translateY(90px)}
+ .orbit{width:280px;height:280px}
+ .scene{width:340px;height:320px;transform:scale(.84) rotateX(56deg) rotateZ(-29deg)}
+ #how .info-panel{grid-template-columns:minmax(0,1fr)!important}
+}
 </style>
 
 <meta property="og:type" content="website">
@@ -37,16 +54,16 @@
 <body>
 <header class="topbar shell">
  <div class="brand"><div class="brand-mark">П</div><div>ПрофТрек<small>НАВИГАТОР ОБРАЗОВАТЕЛЬНОЙ ТРАЕКТОРИИ</small></div></div>
- <div class="nav-right"><span class="nav-note">9 шагов · 6 профилей · Россия</span><button class="theme-switch" id="themeToggle" aria-label="Переключить тему"><span class="switch-track"><i class="switch-knob"></i></span><span class="switch-label" id="themeLabel">Тёмная тема</span></button></div>
+ <div class="nav-right"><span class="nav-note">Анкета с ветвлением · 6 профилей · Россия</span><button class="theme-switch" id="themeToggle" aria-label="Переключить тему"><span class="switch-track"><i class="switch-knob"></i></span><span class="switch-label" id="themeLabel">Тёмная тема</span></button></div>
 </header>
 <main>
 <section class="hero shell" id="home">
  <div>
   <div class="eyebrow">Профориентация для 10–11 классов</div>
   <h1>Найди своё<br><span>направление.</span><br>Построй маршрут.</h1>
-  <p class="hero-copy">Ответь на девять последовательных вопросов — и получи подборку образовательных направлений, сильных университетов России и понятный план подготовки к поступлению.</p>
+  <p class="hero-copy">Ответь на вопросы анкеты и получи подборку образовательных направлений и план дальнейшего изучения. Число вопросов зависит от выбранного профиля и ответов.</p>
   <div class="hero-actions"><button class="btn primary" id="startBtn">Начать подбор <span aria-hidden="true">↗</span></button><a class="btn ghost" href="#how">Как это работает</a></div>
-  <div class="hero-meta"><div><b>06</b>профилей</div><div><b>40</b>направлений</div><div><b>09</b>этапов выбора</div></div>
+  <div class="hero-meta"><div><b>06</b>профилей</div><div><b>40</b>направлений</div><div><b>По ответам</b>число вопросов</div></div>
  </div>
  <div class="scene-wrap" id="sceneWrap" aria-label="Интерактивная 3D-схема образовательной траектории">
   <div class="scene-glow"></div><div class="scene-grid"></div><div class="orbit"></div>
@@ -62,8 +79,8 @@
 <section class="quiz-section shell" id="quiz">
  <div class="section-head"><div><div class="eyebrow">Подбор траектории</div><h2>С чего начинается выбор</h2></div><p>Каждый ответ уточняет профиль и помогает отобрать направления, которые соответствуют твоим интересам и планам.</p></div>
  <div class="quiz-shell">
-  <aside class="side-panel"><h3>Твой маршрут</h3><div class="progress-num" id="progressNum">01<span style="font-size:15px;color:var(--muted)"> / 09</span></div><div class="progress-caption" id="progressCaption">Главная сфера интересов</div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="steps-list" id="stepsList"></div></aside>
-  <div class="quiz-panel" id="quizPanel"><div class="quiz-top"><span class="step-kicker" id="stepKicker">Шаг 01 · интересы</span><span class="quiz-count" id="quizCount">1 из 9</span></div><h2 id="questionTitle">Что тебе интересно изучать и создавать?</h2><p class="quiz-desc" id="questionDesc">Выбери область, к которой чаще всего возвращается твоё внимание.</p><div class="answers" id="answers"></div><div class="quiz-footer"><span class="hint" id="quizHint">Выбери один вариант</span><div style="display:flex;gap:10px"><button class="btn ghost small" id="backBtn" disabled>← Назад</button><button class="btn primary small" id="nextBtn" disabled>Далее →</button></div></div></div>
+  <aside class="side-panel"><h3>Твой маршрут</h3><div class="progress-num" id="progressNum">01</div><div class="progress-caption" id="progressCaption">Вопрос 1</div><div class="progress-track" role="progressbar" aria-label="Прогресс анкеты" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1"><div class="progress-fill" id="progressFill"></div></div><div class="steps-list" id="stepsList"></div></aside>
+  <div class="quiz-panel" id="quizPanel"><div class="quiz-top"><span class="step-kicker" id="stepKicker">Вопрос 01</span><span class="quiz-count" id="quizCount">1 из 1</span></div><h2 id="questionTitle">Что тебе интересно изучать и создавать?</h2><p class="quiz-desc" id="questionDesc">Выбери область, к которой чаще всего возвращается твоё внимание.</p><div class="answers" id="answers"></div><div class="quiz-footer"><span class="hint" id="quizHint">Выбери один вариант</span><div style="display:flex;gap:10px"><button class="btn ghost small" id="backBtn" disabled>← Назад</button><button class="btn primary small" id="nextBtn" disabled>Далее →</button></div></div></div>
  </div>
 </section>
 <section class="result-section shell" id="results">
@@ -170,8 +187,9 @@ function current(){return state.queue[state.step]}
 function getOptions(q){if(q.key==='profileFocus'){const p=profiles.find(x=>x.id===state.answers.profile);return p?p.specs.map((s,i)=>A(String(i),s,'Можно отметить несколько близких специализаций')):[];}if(q.key==='ege')return (subjectSets[state.answers.profile]||['Математика профильная','Информатика','Физика','Химия','Биология','Обществознание','История','Иностранный язык','Литература']).map(s=>A(s,s,'Проверь сочетание предметов в правилах приёма выбранного вуза'));if(q.key==='strongSubject'){const list=[...(state.answers.ege||[]),'Русский язык'];return [...new Set(list)].map(s=>A(s,s,'Предмет из твоего набора ЕГЭ'));}return q.options||[];}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderSteps(){const visible=state.queue;$('stepsList').innerHTML=visible.map((q,i)=>`<div class="step-item ${i===state.step?'active':i<state.step?'done':''}"><span class="step-dot">${i<state.step?'✓':String(i+1).padStart(2,'0')}</span><span>${escapeHtml(q.title)}</span></div>`).join('')}
-function renderQuestion(){state.queue=activeQuestions();if(state.step>=state.queue.length)state.step=state.queue.length-1;const q=current();if(!q)return;const opts=getOptions(q);$('quizPanel').classList.remove('leaving','fade-in','choice-wait');$('progressNum').innerHTML=String(state.step+1).padStart(2,'0')+`<span style="font-size:15px;color:var(--muted)"> / ${String(state.queue.length).padStart(2,'0')}</span>`;$('progressCaption').textContent=`Вопрос ${state.step+1} из ${state.queue.length}`;$('progressFill').style.width=((state.step+1)/state.queue.length*100)+'%';$('stepKicker').textContent=`Вопрос ${String(state.step+1).padStart(2,'0')} · ${q.title.toLowerCase()}`;$('quizCount').textContent=`${state.step+1} из ${state.queue.length}`;$('questionTitle').textContent=q.title;$('questionDesc').textContent=q.desc;$('backBtn').disabled=state.step===0;$('quizHint').textContent=q.multi?`Можно выбрать ${q.min}–${q.max} вариантов`: 'Выбери один вариант';const selected=state.answers[q.key];$('answers').innerHTML=opts.map((o,i)=>{const v=Array.isArray(selected)?selected.includes(o.v):selected===o.v;return `<button class="answer ${v?'selected':''}" data-value="${escapeHtml(o.v)}" type="button"><span class="answer-index">${String(i+1).padStart(2,'0')}</span><span class="answer-title">${escapeHtml(o.t)}</span><span class="answer-sub">${escapeHtml(o.s||'')}</span><span class="tick">✓</span></button>`}).join('');$('answers').querySelectorAll('.answer').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.value,b)));updateNext();renderSteps();void $('quizPanel').offsetWidth;$('quizPanel').classList.add('fade-in')}
-function choose(v,button){const q=current();if(!q)return;if(q.key==='profile'&&state.answers.profile!==v){['profileFocus','maintenance','engineeringStage','medicalFocus','economicFocus','humanFocus','creativeFocus','itFocus'].forEach(k=>delete state.answers[k]);}if(q.multi){let a=state.answers[q.key]||[];a=a.includes(v)?a.filter(x=>x!==v):a.length<q.max?[...a,v]:a;state.answers[q.key]=a;button.classList.toggle('selected',a.includes(v));$('quizPanel').classList.add('choice-wait');setTimeout(()=>$('quizPanel').classList.remove('choice-wait'),280);}else{state.answers[q.key]=v;$('answers').querySelectorAll('.answer').forEach(b=>{b.classList.toggle('selected',b===button);b.classList.remove('just-picked')});button.classList.add('just-picked');$('quizPanel').classList.add('choice-wait');setTimeout(()=>{$('quizPanel').classList.remove('choice-wait');button.classList.remove('just-picked')},300);}updateNext();}
+function updateProgress(){const total=state.queue.length;const currentStep=state.step+1;$('progressNum').innerHTML=String(currentStep).padStart(2,'0')+`<span style="font-size:15px;color:var(--muted)"> / ${String(total).padStart(2,'0')}</span>`;$('progressCaption').textContent=`Вопрос ${currentStep} из ${total}`;$('progressFill').style.width=(currentStep/total*100)+'%';const track=document.querySelector('.progress-track');track.setAttribute('aria-valuemax',String(total));track.setAttribute('aria-valuenow',String(currentStep));$('quizCount').textContent=`${currentStep} из ${total}`;}
+function renderQuestion(){state.queue=activeQuestions();if(state.step>=state.queue.length)state.step=state.queue.length-1;const q=current();if(!q)return;const opts=getOptions(q);$('quizPanel').classList.remove('leaving','fade-in','choice-wait');updateProgress();$('stepKicker').textContent=`Вопрос ${String(state.step+1).padStart(2,'0')} · ${q.title.toLowerCase()}`;$('questionTitle').textContent=q.title;$('questionDesc').textContent=q.desc;$('backBtn').disabled=state.step===0;$('quizHint').textContent=q.multi?`Можно выбрать ${q.min}–${q.max} вариантов`: 'Выбери один вариант';const selected=state.answers[q.key];$('answers').innerHTML=opts.map((o,i)=>{const v=Array.isArray(selected)?selected.includes(o.v):selected===o.v;return `<button class="answer ${v?'selected':''}" data-value="${escapeHtml(o.v)}" aria-pressed="${v?'true':'false'}" type="button"><span class="answer-index">${String(i+1).padStart(2,'0')}</span><span class="answer-title">${escapeHtml(o.t)}</span><span class="answer-sub">${escapeHtml(o.s||'')}</span><span class="tick" aria-hidden="true">✓</span></button>`}).join('');$('answers').querySelectorAll('.answer').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.value,b)));updateNext();renderSteps();void $('quizPanel').offsetWidth;$('quizPanel').classList.add('fade-in')}
+function choose(v,button){const q=current();if(!q)return;if(q.key==='profile'&&state.answers.profile!==v){['profileFocus','maintenance','engineeringStage','medicalFocus','economicFocus','humanFocus','creativeFocus','itFocus','ege','strongSubject'].forEach(k=>delete state.answers[k]);}if(q.multi){let a=state.answers[q.key]||[];a=a.includes(v)?a.filter(x=>x!==v):a.length<q.max?[...a,v]:a;state.answers[q.key]=a;button.classList.toggle('selected',a.includes(v));button.setAttribute('aria-pressed',String(a.includes(v)));$('quizPanel').classList.add('choice-wait');setTimeout(()=>$('quizPanel').classList.remove('choice-wait'),280);}else{state.answers[q.key]=v;$('answers').querySelectorAll('.answer').forEach(b=>{b.classList.toggle('selected',b===button);b.setAttribute('aria-pressed',String(b===button));b.classList.remove('just-picked')});button.classList.add('just-picked');$('quizPanel').classList.add('choice-wait');setTimeout(()=>{$('quizPanel').classList.remove('choice-wait');button.classList.remove('just-picked')},300);}if(q.key==='profile'){state.queue=activeQuestions();updateProgress();}updateNext();}
 function valid(){const q=current();if(!q)return false;const a=state.answers[q.key];return q.multi?Array.isArray(a)&&a.length>=q.min:a!==undefined&&a!==null&&a!=='';}
 function updateNext(){$('nextBtn').disabled=!valid()||state.busy;$('nextBtn').textContent=state.step===state.queue.length-1?'Показать результат →':'Далее →'}
 function move(delta){if(state.busy)return;if(delta>0&&!valid())return;if(delta>0&&state.step===state.queue.length-1){state.busy=true;$('quizPanel').classList.add('leaving');setTimeout(()=>{showResults();state.busy=false;},380);return;}state.busy=true;$('nextBtn').disabled=true;$('quizPanel').classList.add('leaving');setTimeout(()=>{state.queue=activeQuestions();state.step=Math.max(0,Math.min(state.queue.length-1,state.step+delta));renderQuestion();state.busy=false;updateNext();},380);}
@@ -206,3 +224,4 @@ const scene=$('scene'),wrap=$('sceneWrap');function tilt(e){const r=wrap.getBoun
 state.queue=activeQuestions();renderQuestion();
 </script>
 </body></html>
+
